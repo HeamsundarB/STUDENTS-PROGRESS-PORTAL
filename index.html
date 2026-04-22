@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Progress Portal | Track & Succeed</title>
+    <meta name="description" content="A comprehensive portal to track academic, co-curricular and extra-curricular progress for students with a gamified reward system.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div id="glitter-overlay"></div>
+
+    <!-- Page 1: Landing Page -->
+    <section id="landing-page" class="page active">
+        <div class="hero-content">
+            <h1 class="catchy-heading">Unlock Your Potential. <br><span class="glow-text">Track Your Journey.</span></h1>
+            <div id="start-btn" class="start-box-container">
+                <span>START <span class="arrow">→</span></span>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightning-container"><div class="lightning"></div></div>
+    <div id="flash-overlay"></div>
+
+    <!-- Page 2: Admin Login -->
+    <section id="login-page" class="page">
+        <div class="login-card glass">
+            <h2>Admin Gateway</h2>
+            <p>Please authenticate to access the portal</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="admin-user" required placeholder="User ID">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="admin-pass" required placeholder="Password">
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <div id="login-loader" class="loader-hidden">
+                <div class="spinner"></div>
+                <p>Authenticating...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Main Dashboard (Shared shell) -->
+    <section id="dashboard" class="page">
+        <nav class="sidebar glass">
+            <div class="sidebar-header">
+                <h3>SPP Portal</h3>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="registration-view">Registration</li>
+                <li data-view="academics-view">Academics</li>
+                <li data-view="dept-toppers-view">Dept Toppers</li>
+                <li data-view="college-toppers-view">College Toppers</li>
+                <li data-view="weak-performers-view">Support Needed</li>
+            </ul>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </nav>
+
+        <main class="content-area">
+            <!-- View: Registration -->
+            <div id="registration-view" class="view-item active">
+                <header class="view-header">
+                    <h2>Enrollment Hub</h2>
+                    <button class="btn-action" id="open-enroll-modal">New Enrollment</button>
+                </header>
+                
+                <div class="filter-bar glass">
+                    <select id="filter-batch">
+                        <option value="">All Batches</option>
+                    </select>
+                    <select id="filter-dept">
+                        <option value="">All Departments</option>
+                    </select>
+                    <select id="filter-class">
+                        <option value="">All Classes</option>
+                    </select>
+                </div>
+
+                <div class="student-grid" id="student-list">
+                    <!-- Student cards rendered here -->
+                </div>
+            </div>
+
+            <!-- View: Academics & Results -->
+            <div id="academics-view" class="view-item">
+                <header class="view-header">
+                    <h2>Academic Progress</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-reg-no" placeholder="Search Reg No...">
+                    </div>
+                </header>
+                <div class="split-layout">
+                    <div class="left-panel glass" id="student-details-panel">
+                        <p class="placeholder-text">Select or search for a student to view progress</p>
+                    </div>
+                    <div class="right-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Reg No</th>
+                                    <th>Name</th>
+                                    <th>Dept</th>
+                                    <th>Total Pts</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="academic-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Dept Toppers -->
+            <div id="dept-toppers-view" class="view-item">
+                <h2>Departmental Excellence</h2>
+                <div class="topper-tabs" id="dept-tabs"></div>
+                <div class="topper-list" id="dept-topper-list"></div>
+            </div>
+
+            <!-- View: College Toppers -->
+            <div id="college-toppers-view" class="view-item">
+                <h2>College-Wide Hall of Fame</h2>
+                <div class="college-podium" id="college-topper-podium"></div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Dept</th>
+                            <th>Points</th>
+                            <th>Total Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="college-topper-body"></tbody>
+                </table>
+            </div>
+
+            <!-- View: Weak Performers -->
+            <div id="weak-performers-view" class="view-item">
+                <h2>Strategic Support Needed</h2>
+                <p class="view-desc">Identifying students who might need additional guidance to reach their full potential.</p>
+                <div id="weak-performers-list" class="warning-grid"></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Modals -->
+    <div id="enroll-modal" class="modal">
+        <div class="modal-content glass">
+            <h3>New Student Enrollment</h3>
+            <form id="enroll-form">
+                <input type="text" name="name" required placeholder="Full Name">
+                <input type="text" name="regNo" required placeholder="Registration Number">
+                <input type="text" name="dept" required placeholder="Department">
+                <input type="text" name="section" required placeholder="Section">
+                <input type="text" name="batchYear" required placeholder="Batch Year (e.g., 2024)">
+                <input type="text" name="yearOfStudy" required placeholder="Year of Study">
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="close-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Confirm Enrollment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Activity Entry Modal (Academic/Extra) -->
+    <div id="activity-modal" class="modal">
+        <div class="modal-content glass">
+            <h3>Record Activity</h3>
+            <form id="activity-form">
+                <input type="hidden" name="studentRegNo">
+                <select name="type" required>
+                    <option value="academic">Academic Result</option>
+                    <option value="cocurricular">Co-Curricular</option>
+                    <option value="extracurricular">Extra-Curricular</option>
+                </select>
+                <input type="text" name="label" required placeholder="Activity Name (e.g., Math Quiz)">
+                <select name="position" required>
+                    <option value="1">1st Place (10 pts)</option>
+                    <option value="2">2nd Place (5 pts)</option>
+                    <option value="3">3rd Place (3 pts)</option>
+                    <option value="participation">Participation (1 pt)</option>
+                </select>
+                <input type="number" name="marks" placeholder="Marks (if applicable)">
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="close-activity-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
